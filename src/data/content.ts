@@ -254,6 +254,70 @@ export const projects: Project[] = [
     featured: true,
   },
   {
+    id: "deen-shongjog",
+    title: "Deen Shongjog",
+    summary:
+      "A mosque livestreaming platform where committees broadcast the Friday Jummah khutbah and listeners tune in from a mobile app — architected as a five-module Spring Boot monolith with subscription billing.",
+    description:
+      "Designed with MD. Ashabul Yamin as a two-person project at Brain Station 23. One Spring Boot application is split into five modules that talk only through public interfaces and events, each owning its own schema in a single PostgreSQL database. I own the mosque, subscription and notification modules.",
+    stack: [
+      "Java 21",
+      "Spring Boot",
+      "Spring Modulith",
+      "Spring Data JPA",
+      "Spring Security",
+      "Flyway",
+      "PostgreSQL",
+      "Docker Compose",
+    ],
+    highlights: [
+      "Modular monolith: five modules (identity, broadcast, mosque, subscription, notification) with acyclic dependencies, each owning its own schema in one PostgreSQL database.",
+      "I own the mosque, subscription and notification modules — registration and admin verification, free-mosque assignment, plans and payment, and push notifications.",
+      "Streaming design: HLS audio through MediaMTX, with an nginx proxy checking a signed playback token on every request and the backend issuing that token only after the access check.",
+      "Broke a module dependency cycle by moving cross-module events into a shared package and having the mosque module expose small interfaces the others implement.",
+      "Payments sit behind a replaceable gateway interface with server-side verification and idempotent activation, so a real provider can be added without touching the modules.",
+      "Specified before coding: 31 business decisions, 40+ REST endpoints, ~28 tables across 5 schemas, and 25 mobile UI screens in English and Bangla.",
+    ],
+    // The repository is owned by my teammate and is currently private, so no
+    // public link is rendered. Replace the TODO_ href once it is public.
+    links: [{ label: "GitHub", href: `${TODO}deen-shongjog` }],
+    image: "/projects/deen-shongjog.png",
+    imageAlt:
+      "Deen Shongjog mobile UI design — the Find a Mosque screen listing live mosques with distance and listener counts",
+  },
+  {
+    id: "ekyc-platform",
+    title: "eKYC Platform: Multi-Tenant Identity Verification",
+    summary:
+      "A B2B eKYC platform for Bangladeshi banks: clients embed a configurable verification flow in their own site, and every case passes a branch-level maker–checker review.",
+    description:
+      "Authored the product requirements for an identity-verification service that banks embed as an iframe and integrate through a secret-key API. A client enables the verification modules it needs; end users complete them in an enforced order; the case then routes to that branch's Maker and Checker before a final verdict is stored and exposed through a paginated API.",
+    stack: [
+      "Multi-Tenant SaaS",
+      "iframe Embed",
+      "REST API",
+      "Maker–Checker",
+      "RBAC",
+      "OTP",
+      "Liveness & Face Match",
+      "NFC",
+      "Risk Scoring",
+      "Audit Trail",
+    ],
+    highlights: [
+      "11 configurable KYC modules — ID, NFC, liveness, face match, proof of address, e-signature, questionnaire, phone and email OTP, risk factoring and branch details — all optional except branch details.",
+      "Ordering enforced server-side, not just in the UI: liveness must pass before face match, ID before NFC, and a step cannot be skipped or revisited through URL or API manipulation.",
+      "Two-stage review with a four-eyes rule: Makers and Checkers see only their own branch, one person cannot hold both roles there, and a case is locked while it is claimed.",
+      "Configurable risk factoring pre-loaded with Bangladesh Bank-aligned default factors, with versioned rules so every verdict records the rule version applied.",
+      "Tenant isolation by design: hashed rotatable secret keys, branch-scoped role access, short-lived signed links for sensitive images, and an immutable audit trail for every state change.",
+      "Delivered as a PRD with an admin dashboard prototype; open questions on tenancy, pricing and data residency were flagged for the supervisor before build.",
+    ],
+    links: [],
+    image: "/projects/ekyc.png",
+    imageAlt:
+      "eKYC platform admin dashboard showing staff management with maker, checker and tenant admin roles assigned to branches",
+  },
+  {
     id: "foodio",
     title: "Foodio",
     summary:
